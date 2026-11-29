@@ -12,7 +12,7 @@
   'use strict'
 
   const STORAGE_KEY = 'qlaccessibility'
-  const TOGGLES = ['grayscale', 'invert', 'highlight-links', 'underline-links', 'big-cursor', 'ruler']
+  const TOGGLES = ['grayscale', 'invert', 'highlight-links', 'underline-links', 'big-cursor']
   const SPACING_MAX = 3
   const root = document.documentElement
 
@@ -70,7 +70,6 @@
     }
     const toggle = toolbar.querySelector('.qla-toggle')
     const panel = toolbar.querySelector('.qla-panel')
-    const ruler = document.querySelector('.qla-ruler')
     const q = (selector) => toolbar.querySelector(selector)
 
     // -- slide in / out --
@@ -132,13 +131,11 @@
         button.setAttribute('aria-pressed', on ? 'true' : 'false')
         button.classList.toggle('active', on)
       })
-      const speed = q('[data-qla-setting="speed"]')
-      if (speed) {
-        speed.value = String(settings.speed)
-      }
-      if (ruler) {
-        ruler.hidden = !settings.toggles.ruler
-      }
+      toolbar.querySelectorAll('[data-qla-speed]').forEach((button) => {
+        const on = Number(button.dataset.qlaSpeed) === Number(settings.speed)
+        button.setAttribute('aria-pressed', on ? 'true' : 'false')
+        button.classList.toggle('active', on)
+      })
     }
 
     const change = (update) => {
@@ -147,15 +144,6 @@
       save()
       render()
     }
-
-    // -- reading ruler --
-    const moveRuler = (y) => {
-      if (ruler && !ruler.hidden) {
-        ruler.style.top = (y - ruler.offsetHeight / 2) + 'px'
-      }
-    }
-    document.addEventListener('mousemove', (event) => moveRuler(event.clientY), { passive: true })
-    document.addEventListener('touchmove', (event) => event.touches[0] && moveRuler(event.touches[0].clientY), { passive: true })
 
     // -- read aloud --
     const speech = window.speechSynthesis
@@ -294,22 +282,19 @@
     }
 
     toolbar.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-qla-action], [data-qla-toggle]')
+      const button = event.target.closest('[data-qla-action], [data-qla-toggle], [data-qla-speed]')
       if (!button || !toolbar.contains(button)) {
         return
       }
-      if (button.dataset.qlaToggle) {
+      if (button.dataset.qlaSpeed) {
+        change(() => { settings.speed = Number(button.dataset.qlaSpeed) || 1 })
+      } else if (button.dataset.qlaToggle) {
         const name = button.dataset.qlaToggle
         change(() => { settings.toggles[name] = !settings.toggles[name] })
       } else if (actions[button.dataset.qlaAction]) {
         actions[button.dataset.qlaAction]()
       }
     })
-
-    const speedSelect = q('[data-qla-setting="speed"]')
-    if (speedSelect) {
-      speedSelect.addEventListener('change', () => change(() => { settings.speed = Number(speedSelect.value) || 1 }))
-    }
 
     window.addEventListener('pagehide', stop)
     render()

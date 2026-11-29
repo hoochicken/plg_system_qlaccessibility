@@ -49,8 +49,6 @@ final class Style
             '--qla-accent' => $parameters->getAccentColor(),
             '--qla-accent-contrast' => $parameters->getAccentContrastColor(),
             '--qla-duration' => $parameters->getSlideDuration() . 'ms',
-            '--qla-ruler-color' => $parameters->getRulerColor(),
-            '--qla-ruler-height' => self::rem($parameters->getRulerHeight()),
         ];
     }
 

@@ -67,6 +67,12 @@
   --bs-offcanvas-padding-y: 1rem;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.qla-root .qla-panel .btn-group > .btn {
+  /* buttons of a group share the width, long labels wrap */
+  flex: 1 1 0;
+  white-space: normal;
   text-align: left;
 }
 
@@ -133,8 +139,8 @@ html.qla-grayscale { --qla-filter-gray: grayscale(1); }
 html.qla-invert { --qla-filter-invert: invert(1) hue-rotate(180deg); }
 
 /* filter only the page – never the toolbar (a filter would also break its position: fixed) */
-html.qla-grayscale body > :not(.qla-root, .qla-ruler, script),
-html.qla-invert body > :not(.qla-root, .qla-ruler, script) {
+html.qla-grayscale body > :not(.qla-root, script),
+html.qla-invert body > :not(.qla-root, script) {
   filter: var(--qla-filter-gray, ) var(--qla-filter-invert, );
 }
 
@@ -167,19 +173,6 @@ html.qla-big-cursor :is(a, button, [role="button"], label, select, summary) * {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 4a4 4 0 0 1 4 4v14l14 3c3 .7 4 2.5 4 5l-2 10c-.5 3-2.5 5-5.5 5H22c-2 0-3.5-1-4.5-2.5L9 31c-1.5-2.5 1.5-5.5 4-3.5L14 29V8a4 4 0 0 1 4-4z' fill='%23fff' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 18 4, pointer !important;
 }
 
-.qla-ruler {
-  position: fixed;
-  z-index: calc(var(--qla-z-index, 9999) - 1);
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: var(--qla-ruler-height, 2.5rem);
-  background: var(--qla-ruler-color, rgba(255, 193, 7, .35));
-  border-block: .125rem solid rgba(0, 0, 0, .35);
-  pointer-events: none;
-}
-
-.qla-ruler[hidden] { display: none; }
 
 .qla-reading {
   outline: .1875rem solid var(--qla-accent, rgb(13, 110, 253)) !important;

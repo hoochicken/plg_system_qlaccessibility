@@ -38,7 +38,6 @@ $sections = array_filter(array_map('array_filter', [
     ],
     'PLG_SYSTEM_QLACCESSIBILITY_SECTION_MORE' => [
         'big-cursor' => $parameters->getShowBigCursor() ? 'PLG_SYSTEM_QLACCESSIBILITY_BIG_CURSOR' : '',
-        'ruler' => $parameters->getShowRuler() ? 'PLG_SYSTEM_QLACCESSIBILITY_RULER' : '',
     ],
 ]));
 $toggle = static fn(string $feature, string $key): string => '<button type="button" class="btn btn-sm qla-tool" data-qla-toggle="' . $feature . '" aria-pressed="false">'
@@ -71,19 +70,17 @@ $toggle = static fn(string $feature, string $key): string => '<button type="butt
             <?php if ($parameters->getShowTts()) : ?>
                 <section class="qla-section mb-3" data-qla-feature="tts">
                     <h3 class="h6"><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_SECTION_TTS')) ?></h3>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="btn-group w-100" role="group" aria-label="<?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_SECTION_TTS')) ?>">
                         <button type="button" class="btn btn-sm qla-tool" data-qla-action="read-page"><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_READ_PAGE')) ?></button>
                         <button type="button" class="btn btn-sm qla-tool" data-qla-action="read-selection" disabled><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_READ_SELECTION')) ?></button>
-                        <button type="button" class="btn btn-sm qla-tool" data-qla-action="stop" disabled><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_STOP_READING')) ?></button>
                     </div>
+                    <button type="button" class="btn btn-sm w-100 mt-2 qla-tool" data-qla-action="stop" disabled><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_STOP_READING')) ?></button>
                     <?php if ($parameters->getShowReadingSpeed()) : ?>
-                        <div class="mt-2">
-                            <label class="form-label small mb-1" for="qla-speed"><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_READING_SPEED')) ?></label>
-                            <select id="qla-speed" class="form-select form-select-sm" data-qla-setting="speed">
-                                <?php foreach (ParameterBag::READING_SPEEDS as $speed) : ?>
-                                    <option value="<?= $speed ?>"<?= (float) $speed === $parameters->getReadingSpeed() ? ' selected' : '' ?>><?= $speed ?>×</option>
-                                <?php endforeach; ?>
-                            </select>
+                        <div class="small mt-2 mb-1" id="qla-speed-label"><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_READING_SPEED')) ?></div>
+                        <div class="btn-group w-100" role="group" aria-labelledby="qla-speed-label">
+                            <?php foreach (ParameterBag::READING_SPEEDS as $speed) : ?>
+                                <button type="button" class="btn btn-sm qla-tool" data-qla-speed="<?= $speed ?>" aria-pressed="false"><?= $e(str_replace('.', Text::_('DECIMALS_SEPARATOR'), $speed)) ?>×</button>
+                            <?php endforeach; ?>
                         </div>
                     <?php endif; ?>
                     <p class="form-text small mb-0"><?= $e(Text::_('PLG_SYSTEM_QLACCESSIBILITY_SELECTION_INFO')) ?></p>
@@ -115,7 +112,7 @@ $toggle = static fn(string $feature, string $key): string => '<button type="butt
             <?php foreach ($sections as $title => $features) : ?>
                 <section class="qla-section mb-3">
                     <h3 class="h6"><?= $e(Text::_($title)) ?></h3>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="btn-group w-100" role="group" aria-label="<?= $e(Text::_($title)) ?>">
                         <?php foreach ($features as $feature => $key) : ?>
                             <?= $toggle($feature, $key) ?>
                         <?php endforeach; ?>
@@ -129,6 +126,3 @@ $toggle = static fn(string $feature, string $key): string => '<button type="butt
         </div>
     </div>
 </div>
-<?php if ($parameters->getShowRuler()) : ?>
-    <div class="qla-ruler" aria-hidden="true" hidden></div>
-<?php endif; ?>

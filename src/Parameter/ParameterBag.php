@@ -140,7 +140,7 @@ final class ParameterBag
     // ---- fieldset panel ----
 
     /** width of the slide-in panel in rem */
-    public function getPanelWidth(float $default = 22.0): float
+    public function getPanelWidth(float $default = 26.0): float
     {
         return $this->float('panel_width', $default, 12, 60);
     }
@@ -259,22 +259,6 @@ final class ParameterBag
         return $this->bool('show_big_cursor', $default);
     }
 
-    public function getShowRuler(bool $default = true): bool
-    {
-        return $this->bool('show_ruler', $default);
-    }
-
-    public function getRulerColor(string $default = 'rgba(255, 193, 7, 0.35)'): string
-    {
-        return $this->color('ruler_color', $default);
-    }
-
-    /** height of the reading ruler in rem */
-    public function getRulerHeight(float $default = 2.5): float
-    {
-        return $this->float('ruler_height', $default, 0.25, 10);
-    }
-
     public function getShowReset(bool $default = true): bool
     {
         return $this->bool('show_reset', $default);
@@ -287,7 +271,7 @@ final class ParameterBag
     {
         return $this->getShowTts() || $this->getShowFontsize() || $this->getShowLetterspacing() || $this->getShowGrayscale()
             || $this->getShowInvert() || $this->getShowHighlightLinks() || $this->getShowUnderlineLinks()
-            || $this->getShowBigCursor() || $this->getShowRuler();
+            || $this->getShowBigCursor();
     }
 
     // ---- helpers ----

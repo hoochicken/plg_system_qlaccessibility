@@ -47,7 +47,7 @@ final class ParameterBagTest extends TestCase
             'load_bootstrap' => '1', 'button_size' => '4,5', 'button_background' => 'rgb(40, 167, 69)',
             'button_color' => '#fff', 'button_radius' => '10', 'button_shadow' => '0', 'button_label' => ' Hilfe <b>!</b> ',
             'icon_type' => 'eye', 'icon_size' => '2.875', 'reading_speed' => '0.75', 'content_selector' => '#content main',
-            'show_tts' => '0', 'ruler_color' => 'rgba(0, 0, 0, .2)',
+            'show_tts' => '0', 'panel_background' => 'rgba(0, 0, 0, .2)',
         ]);
 
         $this->assertSame('left', $bag->getPosition());
@@ -65,7 +65,7 @@ final class ParameterBagTest extends TestCase
         $this->assertSame(0.75, $bag->getReadingSpeed());
         $this->assertSame('#content main', $bag->getContentSelector());
         $this->assertFalse($bag->getShowTts());
-        $this->assertSame('rgba(0, 0, 0, .2)', $bag->getRulerColor());
+        $this->assertSame('rgba(0, 0, 0, .2)', $bag->getPanelBackground());
     }
 
     public function testNumbersAreClamped(): void
@@ -122,10 +122,10 @@ final class ParameterBagTest extends TestCase
 
     public function testHasToolsIsFalseWhenEverythingIsSwitchedOff(): void
     {
-        $off = array_fill_keys(['show_tts', 'show_fontsize', 'show_letterspacing', 'show_grayscale', 'show_invert', 'show_highlight_links', 'show_underline_links', 'show_big_cursor', 'show_ruler'], '0');
+        $off = array_fill_keys(['show_tts', 'show_fontsize', 'show_letterspacing', 'show_grayscale', 'show_invert', 'show_highlight_links', 'show_underline_links', 'show_big_cursor'], '0');
 
         $this->assertFalse(self::bag($off)->hasTools());
-        $this->assertTrue(self::bag(['show_ruler' => '1'] + $off)->hasTools());
+        $this->assertTrue(self::bag(['show_big_cursor' => '1'] + $off)->hasTools());
     }
 
     public function testCustomIconKeepsTheMediaFieldSuffix(): void

@@ -25,7 +25,7 @@ use Joomla\Event\SubscriberInterface;
 
 /**
  * Accessibility toolbar on every site page: a button that slides in a panel with tools
- * (read aloud, font size, letter spacing, grayscale, invert, links, big cursor, reading ruler).
+ * (read aloud, font size, letter spacing, grayscale, invert, links, big cursor).
  *
  * - onBeforeCompileHead: CSS / JS (WebAssetManager), the params as CSS variables and as script options
  * - onAfterRender: the toolbar HTML (layout tmpl/toolbar.php, overridable in the template) before </body>

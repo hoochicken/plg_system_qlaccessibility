@@ -7,7 +7,7 @@ colors configurable) slides in a panel with:
 - **Font size** (range and step configurable), **letter spacing**
 - **Grayscale**, **invert colors** (photos and videos stay natural)
 - **Highlight links**, **underline links**
-- **Big cursor**, **reading ruler** (follows the mouse)
+- **Big cursor**
 - **Reset all**
 
 The visitor's choices are kept in the browser (localStorage) and applied on every page before it is drawn.
@@ -24,12 +24,12 @@ Joomla 6, PHP 8.3+. The panel uses Bootstrap 5 classes: the template has to brin
 | Basic | position left/right, top/middle/bottom, distances (rem), z-index, load Bootstrap CSS |
 | Button | size (rem), button color, icon color (rgb), corner radius, shadow, label, icon (SVG, emoji or own image), icon size (rem) |
 | Panel | width (rem), background, text color, accent color + text on accent, slide duration, close on click outside |
-| Tools | every tool on/off, reading speed, content area (CSS selector), font size min/max/step, ruler color/height |
+| Tools | every tool on/off, reading speed, content area (CSS selector), font size min/max/step |
 
 ## Template override
 
 Copy `plugins/system/qlaccessibility/tmpl/toolbar.php` to `templates/<template>/html/plg_system_qlaccessibility/toolbar.php`.
-Keep the `data-qla-*` attributes and the classes `qla-root`, `qla-toggle`, `qla-panel`, `qla-ruler` – the script uses them.
+Keep the `data-qla-*` attributes and the classes `qla-root`, `qla-toggle`, `qla-panel` – the script uses them.
 
 ## Development
 

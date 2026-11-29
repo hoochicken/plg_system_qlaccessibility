@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 – 2026-11-29
+
+- Panel wider (default 26rem instead of 22rem).
+- Read aloud: "Read page" and "Read selection" as one button group, "Stop" below; reading speed as a
+  button group instead of a select.
+- Colors, links and "more": the buttons of a section side by side in one button group.
+- Reading ruler removed (params `show_ruler`, `ruler_color`, `ruler_height`) – it made the site unusable.
+
 ## 1.0.0 – 2026-11-29
 
 First release. Rebuild of the toolbar of "BarrierFree" (plg_system_barrierfree 2.0.x, Mertsch-Web) as a
