@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_QLACCESSIBILITY</name>
+    <author>Mareike Riegel</author>
+    <creationDate>2026-11-29</creationDate>
+    <copyright>Copyright (C) 2026 ql.de All rights reserved.</copyright>
+    <authorEmail>mareike.riegel@ql.de</authorEmail>
+    <authorUrl>https://ql.de/</authorUrl>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_QLACCESSIBILITY_DESCRIPTION</description>
+    <namespace path="src">Hoochicken\Plugin\System\Qlaccessibility</namespace>
+    <files>
+        <folder plugin="qlaccessibility">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <media destination="plg_system_qlaccessibility" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_qlaccessibility.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_qlaccessibility.sys.ini</language>
+        <language tag="de-DE">language/de-DE/plg_system_qlaccessibility.ini</language>
+        <language tag="de-DE">language/de-DE/plg_system_qlaccessibility.sys.ini</language>
+    </languages>
+    <updateservers>
+        <server type="extension" priority="1" name="qlaccessibility - Updates">https://raw.githubusercontent.com/hoochicken/plg_system_qlaccessibility/main/_jupdate/plg_system_qlaccessibility.xml</server>
+    </updateservers>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="position" type="list" default="right"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_POSITION_LABEL">
+                    <option value="right">PLG_SYSTEM_QLACCESSIBILITY_RIGHT</option>
+                    <option value="left">PLG_SYSTEM_QLACCESSIBILITY_LEFT</option>
+                </field>
+                <field name="vertical" type="list" default="bottom"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_VERTICAL_LABEL">
+                    <option value="top">PLG_SYSTEM_QLACCESSIBILITY_TOP</option>
+                    <option value="middle">PLG_SYSTEM_QLACCESSIBILITY_MIDDLE</option>
+                    <option value="bottom">PLG_SYSTEM_QLACCESSIBILITY_BOTTOM</option>
+                </field>
+                <field name="offset_x" type="number" default="1.25" min="0" max="20" step="0.05"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_OFFSET_X_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_REM_DESC"/>
+                <field name="offset_y" type="number" default="1.25" min="0" max="40" step="0.05"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_OFFSET_Y_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_OFFSET_Y_DESC"
+                       showon="vertical!:middle"/>
+                <field name="z_index" type="number" default="9999" min="1" max="2147483000" step="1"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_Z_INDEX_LABEL"/>
+                <field name="load_bootstrap" type="radio" default="0" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_LOAD_BOOTSTRAP_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_LOAD_BOOTSTRAP_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="button" label="PLG_SYSTEM_QLACCESSIBILITY_FIELDSET_BUTTON">
+                <field name="button_size" type="number" default="3.75" min="1.5" max="10" step="0.05"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_SIZE_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_REM_DESC"/>
+                <field name="button_background" type="color" format="rgb" default="rgb(13, 110, 253)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_BACKGROUND_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_COLOR_DESC"/>
+                <field name="button_color" type="color" format="rgb" default="rgb(255, 255, 255)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_COLOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_COLOR_DESC"/>
+                <field name="button_radius" type="number" default="50" min="0" max="50" step="1"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_RADIUS_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_RADIUS_DESC"/>
+                <field name="button_shadow" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_SHADOW_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="button_label" type="text" default="" maxlength="100"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_LABEL_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_BUTTON_LABEL_DESC"/>
+                <field name="icon_type" type="list" default="svg"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_ICON_TYPE_LABEL">
+                    <option value="svg">PLG_SYSTEM_QLACCESSIBILITY_ICON_SVG</option>
+                    <option value="wheelchair">PLG_SYSTEM_QLACCESSIBILITY_ICON_WHEELCHAIR</option>
+                    <option value="eye">PLG_SYSTEM_QLACCESSIBILITY_ICON_EYE</option>
+                    <option value="hand">PLG_SYSTEM_QLACCESSIBILITY_ICON_HAND</option>
+                    <option value="help">PLG_SYSTEM_QLACCESSIBILITY_ICON_HELP</option>
+                    <option value="gear">PLG_SYSTEM_QLACCESSIBILITY_ICON_GEAR</option>
+                    <option value="custom">PLG_SYSTEM_QLACCESSIBILITY_ICON_CUSTOM</option>
+                </field>
+                <field name="icon_size" type="number" default="2" min="0.75" max="8" step="0.05"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_ICON_SIZE_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_REM_DESC"/>
+                <field name="custom_icon" type="media" default=""
+                       label="PLG_SYSTEM_QLACCESSIBILITY_CUSTOM_ICON_LABEL"
+                       showon="icon_type:custom"/>
+            </fieldset>
+            <fieldset name="panel" label="PLG_SYSTEM_QLACCESSIBILITY_FIELDSET_PANEL">
+                <field name="panel_width" type="number" default="22" min="12" max="60" step="0.5"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_PANEL_WIDTH_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_REM_DESC"/>
+                <field name="panel_background" type="color" format="rgb" default="rgb(255, 255, 255)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_PANEL_BACKGROUND_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_COLOR_DESC"/>
+                <field name="panel_color" type="color" format="rgb" default="rgb(33, 37, 41)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_PANEL_COLOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_COLOR_DESC"/>
+                <field name="accent_color" type="color" format="rgb" default="rgb(13, 110, 253)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_ACCENT_COLOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_ACCENT_COLOR_DESC"/>
+                <field name="accent_contrast_color" type="color" format="rgb" default="rgb(255, 255, 255)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_ACCENT_CONTRAST_COLOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_ACCENT_CONTRAST_COLOR_DESC"/>
+                <field name="slide_duration" type="number" default="300" min="0" max="3000" step="50"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SLIDE_DURATION_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_SLIDE_DURATION_DESC"/>
+                <field name="close_on_outside_click" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_CLOSE_ON_OUTSIDE_CLICK_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+            <fieldset name="features" label="PLG_SYSTEM_QLACCESSIBILITY_FIELDSET_FEATURES">
+                <field name="show_tts" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_TTS_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_reading_speed" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_READING_SPEED_LABEL" showon="show_tts:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="reading_speed" type="list" default="1"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_READING_SPEED" showon="show_tts:1">
+                    <option value="0.75">PLG_SYSTEM_QLACCESSIBILITY_SPEED_SLOW</option>
+                    <option value="1">PLG_SYSTEM_QLACCESSIBILITY_SPEED_NORMAL</option>
+                    <option value="1.25">PLG_SYSTEM_QLACCESSIBILITY_SPEED_FAST</option>
+                </field>
+                <field name="content_selector" type="text" default="" maxlength="200"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_CONTENT_SELECTOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_CONTENT_SELECTOR_DESC"
+                       hint="main" showon="show_tts:1"/>
+                <field name="show_fontsize" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_FONTSIZE_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="font_size_min" type="number" default="70" min="50" max="100" step="5"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_FONT_SIZE_MIN_LABEL" showon="show_fontsize:1"/>
+                <field name="font_size_max" type="number" default="200" min="100" max="300" step="5"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_FONT_SIZE_MAX_LABEL" showon="show_fontsize:1"/>
+                <field name="font_size_step" type="number" default="10" min="5" max="50" step="5"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_FONT_SIZE_STEP_LABEL" showon="show_fontsize:1"/>
+                <field name="show_letterspacing" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_LETTERSPACING_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_grayscale" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_GRAYSCALE_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_invert" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_INVERT_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_highlight_links" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_HIGHLIGHT_LINKS_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_underline_links" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_UNDERLINE_LINKS_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_big_cursor" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_BIG_CURSOR_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="show_ruler" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_RULER_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ruler_color" type="color" format="rgba" default="rgba(255, 193, 7, 0.35)"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_RULER_COLOR_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_COLOR_DESC" showon="show_ruler:1"/>
+                <field name="ruler_height" type="number" default="2.5" min="0.25" max="10" step="0.25"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_RULER_HEIGHT_LABEL"
+                       description="PLG_SYSTEM_QLACCESSIBILITY_REM_DESC" showon="show_ruler:1"/>
+                <field name="show_reset" type="radio" default="1" layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_QLACCESSIBILITY_SHOW_RESET_LABEL">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

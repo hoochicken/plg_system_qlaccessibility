@@ -1,0 +1,27 @@
+{
+    "name": "hoochicken/plg_system_qlaccessibility",
+    "description": "Joomla system plugin: accessibility toolbar (read aloud, font size, contrast, …)",
+    "type": "joomla-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^11.5",
+        "rector/rector": "^2.4"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hoochicken\\Plugin\\System\\Qlaccessibility\\": "src/",
+            "Hoochicken\\Plugin\\System\\Qlaccessibility\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

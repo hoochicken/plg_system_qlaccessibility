@@ -1,0 +1,192 @@
+/**
+ * @package        plg_system_qlaccessibility
+ * @copyright      Copyright (C) 2026 ql.de All rights reserved.
+ * @license        GNU General Public License version 2 or later; see LICENSE.txt
+ *
+ * Look of the toolbar: Bootstrap 5 (offcanvas, btn, form-select) + the CSS variables --qla-* that the plugin
+ * writes inline from its params (Helper/Style.php). Below: the effects on the page (classes on <html>).
+ */
+
+/* ---------- toolbar button ---------- */
+
+.qla-root .qla-toggle {
+  position: fixed;
+  z-index: var(--qla-z-index, 9999);
+  top: var(--qla-top, auto);
+  bottom: var(--qla-bottom, 1.25rem);
+  transform: translateY(var(--qla-translate-y, 0));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--qla-btn-size, 3.75rem);
+  height: var(--qla-btn-size, 3.75rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--qla-btn-radius, 50%);
+  background: var(--qla-btn-bg, rgb(13, 110, 253));
+  color: var(--qla-btn-color, #fff);
+  box-shadow: var(--qla-btn-shadow, none);
+  cursor: pointer;
+  transition: filter .15s ease-in-out;
+}
+
+.qla-root.qla-right .qla-toggle { right: var(--qla-offset-x, 1.25rem); }
+.qla-root.qla-left .qla-toggle { left: var(--qla-offset-x, 1.25rem); }
+
+.qla-root .qla-toggle:hover { filter: brightness(1.1); }
+
+.qla-root .qla-toggle:focus-visible {
+  outline: .2rem solid var(--qla-btn-color, #fff);
+  outline-offset: -.4rem;
+  box-shadow: 0 0 0 .25rem var(--qla-btn-bg, rgb(13, 110, 253)), var(--qla-btn-shadow, none);
+}
+
+.qla-root .qla-icon {
+  display: block;
+  width: var(--qla-icon-size, 2rem);
+  height: var(--qla-icon-size, 2rem);
+  object-fit: contain;
+}
+
+.qla-root .qla-icon-emoji {
+  width: auto;
+  height: auto;
+  font-size: var(--qla-icon-size, 2rem);
+  line-height: 1;
+}
+
+/* ---------- slide-in panel (Bootstrap offcanvas, opened by qlaccessibility.js) ---------- */
+
+.qla-root .qla-panel {
+  --bs-offcanvas-zindex: calc(var(--qla-z-index, 9999) + 1);
+  --bs-offcanvas-width: min(var(--qla-panel-width, 22rem), 100vw);
+  --bs-offcanvas-bg: var(--qla-panel-bg, #fff);
+  --bs-offcanvas-color: var(--qla-panel-color, #212529);
+  --bs-offcanvas-transition: transform var(--qla-duration, 300ms) ease-in-out;
+  --bs-offcanvas-padding-x: 1rem;
+  --bs-offcanvas-padding-y: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.qla-root .qla-header {
+  background: var(--qla-accent, rgb(13, 110, 253));
+  color: var(--qla-accent-contrast, #fff);
+}
+
+.qla-root .qla-header .offcanvas-title { color: inherit; }
+
+.qla-root .qla-close {
+  /* Bootstrap's close icon is a dark mask – draw it in the header text color */
+  background: none;
+  position: relative;
+  opacity: 1;
+  color: inherit;
+}
+
+.qla-root .qla-close::before {
+  content: "\00d7";
+  position: absolute;
+  inset: 0;
+  font-size: 1.75rem;
+  line-height: 1em;
+}
+
+.qla-root .qla-section h3 {
+  margin-bottom: .5rem;
+  color: inherit;
+}
+
+.qla-root .qla-tool {
+  --bs-btn-color: var(--qla-panel-color, #212529);
+  --bs-btn-border-color: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-hover-color: var(--qla-accent-contrast, #fff);
+  --bs-btn-hover-bg: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-hover-border-color: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-active-color: var(--qla-accent-contrast, #fff);
+  --bs-btn-active-bg: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-active-border-color: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-disabled-color: var(--qla-panel-color, #212529);
+  --bs-btn-disabled-border-color: var(--qla-accent, rgb(13, 110, 253));
+  --bs-btn-focus-shadow-rgb: 0, 0, 0;
+}
+
+.qla-root .qla-tool output { color: inherit; }
+
+.qla-root .qla-tool[aria-pressed="true"]::before {
+  content: "\2713\00a0";
+}
+
+/* ---------- effects on the page ---------- */
+
+html.qla-font-size {
+  font-size: calc(var(--qla-font-scale, 1) * 100%) !important;
+}
+
+html.qla-spacing body :not(.qla-root, .qla-root *) {
+  letter-spacing: var(--qla-letter-spacing, 0) !important;
+  word-spacing: var(--qla-word-spacing, 0) !important;
+}
+
+html.qla-grayscale { --qla-filter-gray: grayscale(1); }
+html.qla-invert { --qla-filter-invert: invert(1) hue-rotate(180deg); }
+
+/* filter only the page – never the toolbar (a filter would also break its position: fixed) */
+html.qla-grayscale body > :not(.qla-root, .qla-ruler, script),
+html.qla-invert body > :not(.qla-root, .qla-ruler, script) {
+  filter: var(--qla-filter-gray, ) var(--qla-filter-invert, );
+}
+
+html.qla-invert body { background-color: #fff; }
+
+/* inverting twice keeps photos and videos natural */
+html.qla-invert body > :not(.qla-root) :is(img, picture, video, iframe, canvas, svg image) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html.qla-highlight-links a:not(.qla-root a) {
+  background-color: #ff0 !important;
+  color: #000 !important;
+  outline: .125rem solid #000 !important;
+  text-decoration: underline !important;
+}
+
+html.qla-underline-links a:not(.qla-root a) {
+  text-decoration: underline !important;
+  text-underline-offset: .2em;
+}
+
+html.qla-big-cursor,
+html.qla-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M4 2l0 38 10-9 7 15 7-3-7-15 14 0z' fill='%23000' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+html.qla-big-cursor :is(a, button, [role="button"], label, select, summary),
+html.qla-big-cursor :is(a, button, [role="button"], label, select, summary) * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M18 4a4 4 0 0 1 4 4v14l14 3c3 .7 4 2.5 4 5l-2 10c-.5 3-2.5 5-5.5 5H22c-2 0-3.5-1-4.5-2.5L9 31c-1.5-2.5 1.5-5.5 4-3.5L14 29V8a4 4 0 0 1 4-4z' fill='%23fff' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 18 4, pointer !important;
+}
+
+.qla-ruler {
+  position: fixed;
+  z-index: calc(var(--qla-z-index, 9999) - 1);
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--qla-ruler-height, 2.5rem);
+  background: var(--qla-ruler-color, rgba(255, 193, 7, .35));
+  border-block: .125rem solid rgba(0, 0, 0, .35);
+  pointer-events: none;
+}
+
+.qla-ruler[hidden] { display: none; }
+
+.qla-reading {
+  outline: .1875rem solid var(--qla-accent, rgb(13, 110, 253)) !important;
+  outline-offset: .25rem;
+  background-color: rgba(255, 235, 59, .35) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qla-root .qla-panel { --bs-offcanvas-transition: none; }
+}
